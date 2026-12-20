@@ -48,6 +48,7 @@ def test_async_view_under_asgi(store, seeded):
         assert all(d["queries"][i]["line"] for i in k["queries"])
 
 
+@monitoring_only  # under ASGI, Django runs sync views in a worker thread
 def test_sync_view_under_asgi(store, seeded):
     resp = async_to_sync(AsyncClient().get)("/acceptance/")
     d = detail(store, resp["X-Flow-Explorer-Id"])

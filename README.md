@@ -296,7 +296,9 @@ stops recording at that point.
 ### Known limits
 
 - Async recording and thread following need Python 3.12+ (`sys.monitoring`). On 3.10/3.11 the
-  `settrace` backend records the starting thread's synchronous code only;
+  `settrace` backend records the starting thread's synchronous code only. That also means a sync
+  view served by an ASGI server (uvicorn, daphne) isn't recorded there, because Django runs it in
+  a worker thread; `runserver`/WSGI is fine;
   `manage.py check` warns about this (`flow_explorer.W001`).
 - With the `settrace` backend, a debugger or coverage tool that already owns `sys.settrace`
   disables function capture (with a warning). The `sys.monitoring` backend coexists with them.

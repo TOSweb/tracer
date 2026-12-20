@@ -13,8 +13,9 @@ def python_version_warnings(version=None):
         return []
     have = f"{version[0]}.{version[1]}"
     return [Warning(
-        f"Flow Explorer can't record async code on Python {have} (it needs 3.12 or newer).",
-        hint="Normal (sync) views still work. To record async views too, install Python 3.12+ "
+        f"Flow Explorer can't record async code or other threads on Python {have} (it needs 3.12 or newer).",
+        hint="Sync views under runserver/WSGI still work. Async views, any view served by an ASGI "
+             "server (uvicorn, daphne) and threads need Python 3.12+: install it "
              "(for example: `uv python install 3.13`) and recreate your virtualenv with it.",
         id="flow_explorer.W001",
     )]

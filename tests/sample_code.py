@@ -37,3 +37,7 @@ def guarded(items):
 def login(username, password):
     token = "abc123"
     return {"user": username, "ok": bool(password and token)}
+
+
+def explode_lazily(items):
+    return sum(1 / x for x in items)

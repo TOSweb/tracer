@@ -43,6 +43,7 @@ CO_ASYNC = 0x80 | 0x200
 _IMMUTABLE = PRIMITIVES + (tuple, frozenset)
 HAS_MONITORING = hasattr(sys, "monitoring")
 _MISSING = object()
+_COMPREHENSIONS = ("<listcomp>", "<dictcomp>", "<setcomp>", "<genexpr>")
 _NAME_OPS = ("FAST", "DEREF", "CLOSURE")
 
 
@@ -317,7 +318,8 @@ class Tracer:
         live.last = ln
         live.cur_line = ln
 
-    def _exc(self, live: _Live, frame: FrameType, exc: BaseException, line: int | None) -> dict:
+    def _exc(self, live: _Live, frame: FrameType, exc: BaseException, line: int | None,
+             tb=None) -> dict:
         origin = exc is not self._last_exc
         self._last_exc = exc
         info = {
@@ -330,7 +332,7 @@ class Tracer:
         if origin:
             self._exc_origin[id(exc)] = live.rec["id"]
             if self.config.capture_locals:
-                info["locals"] = self._locals(frame)
+                info["locals"] = self._locals(frame) + self._comprehension_locals(exc, frame, tb)
         entry = self._exc_path.setdefault(id(exc), (exc, []))
         # The exception reached this frame from a callee, so those callees raised it.
         self._promote(entry[1], keep=live.rec)
@@ -371,6 +373,22 @@ class Tracer:
         if raised is None and cfg.capture_return_values:
             self._register(value, rec["id"])
         self._live.pop(rec["id"], None)
+
+    def _comprehension_locals(self, exc: BaseException, frame: FrameType, tb=None) -> list:
+        """If the error started inside a comprehension or generator expression of
+        this function (its own hidden frame: always for ``(... for x in ...)``,
+        and for list/dict/set comprehensions before Python 3.12), add that
+        frame's variables, so ``[1 / x for x in xs]`` still shows ``x``."""
+        tb = tb or exc.__traceback__  # settrace hands over the traceback separately
+        while tb is not None and tb.tb_next is not None:
+            tb = tb.tb_next
+        inner = tb.tb_frame if tb is not None else None
+        if (inner is None or inner is frame or inner.f_code.co_name not in _COMPREHENSIONS
+                or inner.f_code.co_filename != frame.f_code.co_filename):
+            return []
+        ser = self.serializer
+        return [[k, ser.named(k, v)] for k, v in inner.f_locals.items()
+                if type(k) is str and k[:1] not in (".", "_")]
 
     def _locals(self, frame) -> list:
         ser = self.serializer
@@ -534,7 +552,7 @@ class Tracer:
                 return None
             if event == "exception":
                 if not (info.gen and issubclass(arg[0], (StopIteration, StopAsyncIteration))):
-                    self._exc(live, frame, arg[1], frame.f_lineno)
+                    self._exc(live, frame, arg[1], frame.f_lineno, arg[2])
             return local
 
         return local

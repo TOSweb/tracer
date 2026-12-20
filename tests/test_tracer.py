@@ -1,4 +1,5 @@
 import os
+import sys
 
 import pytest
 
@@ -12,6 +13,8 @@ HERE = os.path.dirname(__file__)
 
 @pytest.fixture(autouse=True, params=["monitoring", "settrace"])
 def backend(request):
+    if request.param == "monitoring" and not hasattr(sys, "monitoring"):
+        pytest.skip("sys.monitoring needs Python 3.12+")
     global BACKEND
     BACKEND = request.param
     yield request.param
@@ -157,3 +160,10 @@ def test_threads_do_not_mix():
     for n, d in results.items():
         assert len(d["calls"]) == 5
         assert by_name(d, "load")[0]["ret"]["len"] == n
+
+
+def test_error_inside_generator_expression_shows_its_variable():
+    d = record(sc.explode_lazily, [2, 0])
+    (ex,) = by_name(d, "explode_lazily")
+    assert ex["exception"]["type"] == "ZeroDivisionError"
+    assert dict(ex["exception"]["locals"])["x"]["v"] == 0
