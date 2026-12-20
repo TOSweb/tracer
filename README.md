@@ -1,10 +1,40 @@
-# Django Flow Explorer
+# Django Flow Explorer: see how your Django code runs
 
-**Visual execution and data-flow inspection for Django and plain Python.**
+[![PyPI](https://img.shields.io/pypi/v/django-flow-explorer.svg)](https://pypi.org/project/django-flow-explorer/)
+[![Python](https://img.shields.io/pypi/pyversions/django-flow-explorer.svg)](https://pypi.org/project/django-flow-explorer/)
+[![Django](https://img.shields.io/badge/Django-4.2%2B-0C4B33.svg)](https://www.djangoproject.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/TOSweb/tracer/blob/main/LICENSE)
 
-A profiler tells you where time goes. Flow Explorer tells you **what executed, what data it
-handled and how that data travelled through the program**. You don't need `print()` statements
-or changes to your business logic.
+**Django Flow Explorer is a visual debugging and learning tool for Django.** Open a page in your
+app, then watch the whole request as an interactive **call graph**: every function that ran,
+its **full source code with the values each line produced**, the **SQL queries** (and the rows
+they returned), **async views**, **Celery tasks**, threads and exceptions. No `print()`
+statements, no breakpoints, no changes to your code.
+
+![Django Flow Explorer: interactive call graph of a Django request, with a function's source code, variable values, SQL queries and data flow](https://raw.githubusercontent.com/TOSweb/tracer/main/docs/screenshot.jpg)
+
+```bash
+pip install "django-flow-explorer[django]"
+```
+
+Add `"flow_explorer"` to `INSTALLED_APPS`, its middleware and URLs ([setup](#add-it-to-your-project)),
+run your server, and open **`/__flow__/`**.
+
+### Why use it?
+
+- **Understand an unfamiliar Django codebase** by following one real request from view to
+  database and back.
+- **Find N+1 queries and slow functions.** Every query is tied to the function and line that ran it.
+- **Teach and learn Django.** Labels use plain words with the technical term in brackets,
+  e.g. *Inputs (arguments)*, *Output (return value)*, *Database (SQL)*.
+- **Debug async views, Celery tasks and threads**, which are hard to follow with a normal debugger.
+- **Stay in one window.** Each function box opens to show its code, so you don't switch to your editor.
+
+A profiler tells you where time goes. Django Debug Toolbar shows you what a page did overall.
+Flow Explorer shows **what executed, in what order, with which values, and how data travelled
+between functions**.
+
+## Features
 
 - **Execution graph.** Every function call is a node, in execution order. Repeated calls
   (for example, a loop calling `calculate(employee)` 148 times) collapse into a single node
@@ -94,6 +124,10 @@ Open <http://127.0.0.1:8000/> and click a few demo requests, then open
 <http://127.0.0.1:8000/__flow__/>.
 
 ## Add it to your project
+
+```bash
+pip install "django-flow-explorer[django]"
+```
 
 ```python
 INSTALLED_APPS = [..., "flow_explorer"]

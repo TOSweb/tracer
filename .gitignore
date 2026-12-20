@@ -7,3 +7,5 @@ example/db.sqlite3
 .broker/
 .pytest_cache/
 example/control/
+dist/
+build/

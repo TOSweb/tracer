@@ -1,19 +1,54 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-flow-explorer"
 version = "0.1.0"
-description = "Visual execution and data-flow inspection for Django and plain Python"
+description = "See how your Django app runs: an interactive call graph with each function's code, values, SQL queries, async views and Celery tasks"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "TOSweb" }]
+keywords = [
+    "django", "debugging", "debugger", "tracer", "execution-tracer", "call-graph",
+    "data-flow", "visualization", "sql", "n+1", "celery", "asyncio", "asgi",
+    "profiling", "education", "learning", "sys.monitoring",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.2",
+    "Framework :: Celery",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Education",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/TOSweb/tracer"
+Documentation = "https://github.com/TOSweb/tracer#readme"
+Source = "https://github.com/TOSweb/tracer"
+Issues = "https://github.com/TOSweb/tracer/issues"
 
 [project.optional-dependencies]
 django = ["Django>=4.2"]
-dev = ["Django>=4.2", "pytest", "pytest-django"]
+celery = ["celery>=5.3"]
+dev = ["Django>=4.2", "pytest", "pytest-django", "celery>=5.3", "uvicorn", "httpx", "build", "twine"]
 
 [project.scripts]
 flowtrace = "flowtrace.__main__:main"
