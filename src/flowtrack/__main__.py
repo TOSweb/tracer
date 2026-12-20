@@ -1,7 +1,7 @@
 """Command line:
 
-    python -m flowtrace run script.py [args...]   record a script
-    python -m flowtrace serve                      open the explorer
+    python -m flowtrack run script.py [args...]   record a script
+    python -m flowtrack serve                      open the explorer
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from .server import serve
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="flowtrace")
+    p = argparse.ArgumentParser(prog="flowtrack")
     p.add_argument("--db", default=DEFAULT_DB, help="trace database (default: %(default)s)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -45,7 +45,7 @@ def main(argv=None) -> int:
         cfg.set_watch(get_store(ns.db).watched())
     with trace(os.path.basename(script), config=cfg, db=ns.db) as t:
         runpy.run_path(script, run_name="__main__")
-    print(f"flowtrace: recorded {len(t.calls) - 1} calls -> {ns.db} (id {t.id})", file=sys.stderr)
+    print(f"flowtrack: recorded {len(t.calls) - 1} calls -> {ns.db} (id {t.id})", file=sys.stderr)
     return 0
 
 

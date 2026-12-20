@@ -6,7 +6,7 @@
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
-from flowtrace.tracer import Tracer
+from flowtrack.tracer import Tracer
 
 from ... import conf
 from ...sql import ensure_wrappers

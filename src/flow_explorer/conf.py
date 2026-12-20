@@ -8,8 +8,8 @@ from django.conf import settings
 from django.core.signals import setting_changed
 from django.dispatch import receiver
 
-from flowtrace.config import DEFAULT_EXCLUDE, DEFAULT_REDACT, TraceConfig
-from flowtrace.storage import TraceStore, get_store
+from flowtrack.config import DEFAULT_EXCLUDE, DEFAULT_REDACT, TraceConfig
+from flowtrack.storage import TraceStore, get_store
 
 DEFAULTS = {
     "ENABLED": True,

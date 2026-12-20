@@ -11,7 +11,7 @@ import logging
 from asgiref.sync import iscoroutinefunction, markcoroutinefunction
 from django.urls import NoReverseMatch, reverse
 
-from flowtrace.tracer import Tracer, current
+from flowtrack.tracer import Tracer, current
 
 from . import conf
 from .sql import ensure_wrappers

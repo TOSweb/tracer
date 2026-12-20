@@ -1,13 +1,13 @@
-"""flowtrace: record what executed, what data it handled and how that data
+"""flowtrack: record what executed, what data it handled and how that data
 travelled through a Python program. Framework independent; see
 ``flow_explorer`` for the Django integration.
 
-    import flowtrace
+    import flowtrack
 
-    with flowtrace.trace("nightly payroll"):
+    with flowtrack.trace("nightly payroll"):
         run_payroll()
 
-    @flowtrace.traced
+    @flowtrack.traced
     def main(): ...
 """
 
@@ -25,7 +25,7 @@ __all__ = ["TraceConfig", "Tracer", "TraceStore", "current", "get_store", "trace
            "DEFAULT_DB"]
 __version__ = "0.1.0"
 
-DEFAULT_DB = os.environ.get("FLOWTRACE_DB", os.path.join(".flowtrace", "traces.sqlite3"))
+DEFAULT_DB = os.environ.get("FLOWTRACK_DB", os.path.join(".flowtrack", "traces.sqlite3"))
 
 
 @contextmanager

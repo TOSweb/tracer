@@ -10,7 +10,7 @@ import re
 import uuid
 from time import perf_counter_ns
 
-from flowtrace.tracer import current
+from flowtrack.tracer import current
 
 _ROWS_SQL = re.compile(r"^\s*(\(\s*)*(SELECT|WITH|PRAGMA|SHOW|EXPLAIN|VALUES)\b|\bRETURNING\b", re.I)
 

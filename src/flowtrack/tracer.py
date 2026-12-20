@@ -33,8 +33,8 @@ from . import source
 from .config import TraceConfig, never_user_code
 from .serializer import PRIMITIVES, Serializer
 
-_current: contextvars.ContextVar["Tracer | None"] = contextvars.ContextVar("flowtrace", default=None)
-_current_call: contextvars.ContextVar[dict | None] = contextvars.ContextVar("flowtrace_call", default=None)
+_current: contextvars.ContextVar["Tracer | None"] = contextvars.ContextVar("flowtrack", default=None)
+_current_call: contextvars.ContextVar[dict | None] = contextvars.ContextVar("flowtrack_call", default=None)
 
 CO_VARARGS = 0x04
 CO_VARKEYWORDS = 0x08
@@ -156,11 +156,11 @@ class Tracer:
         if want in ("auto", "monitoring") and HAS_MONITORING and _monitor.attach():
             return "monitoring"
         if want == "monitoring" and not HAS_MONITORING:
-            warnings.warn("flowtrace: sys.monitoring needs Python 3.12+; using settrace", stacklevel=3)
+            warnings.warn("flowtrack: sys.monitoring needs Python 3.12+; using settrace", stacklevel=3)
         if sys.gettrace() is None:
             sys.settrace(self._st_global)
             return "settrace"
-        warnings.warn("flowtrace: another trace function (debugger/coverage) is active; "
+        warnings.warn("flowtrack: another trace function (debugger/coverage) is active; "
                       "function calls will not be recorded.", stacklevel=3)
         return None
 
@@ -671,23 +671,23 @@ def _patch_threads() -> None:
     start = threading.Thread.start
     submit = ThreadPoolExecutor.submit
 
-    def flowtrace_start(self, *a, **kw):
-        if _current.get() is not None and not getattr(self, "_flowtrace_ctx", False):
+    def flowtrack_start(self, *a, **kw):
+        if _current.get() is not None and not getattr(self, "_flowtrack_ctx", False):
             ctx = contextvars.copy_context()
             run = self.run
-            self._flowtrace_ctx = True
+            self._flowtrack_ctx = True
             self.run = lambda: ctx.run(run)
         return start(self, *a, **kw)
 
-    def flowtrace_submit(self, fn, /, *args, **kwargs):
+    def flowtrack_submit(self, fn, /, *args, **kwargs):
         if _current.get() is not None:
             return submit(self, contextvars.copy_context().run, fn, *args, **kwargs)
         return submit(self, fn, *args, **kwargs)
 
-    flowtrace_start.__wrapped__ = start
-    flowtrace_submit.__wrapped__ = submit
-    threading.Thread.start = flowtrace_start
-    ThreadPoolExecutor.submit = flowtrace_submit
+    flowtrack_start.__wrapped__ = start
+    flowtrack_submit.__wrapped__ = submit
+    threading.Thread.start = flowtrack_start
+    ThreadPoolExecutor.submit = flowtrack_submit
 
 
 # ---------------------------------------------------------------------- sys.monitoring
@@ -723,11 +723,11 @@ class _Monitor:
         # 3 and 4 are unreserved; leave DEBUGGER, COVERAGE and PROFILER ids to those tools
         for tool in (3, 4, M.PROFILER_ID):
             if M.get_tool(tool) is None:
-                M.use_tool_id(tool, "flowtrace")
+                M.use_tool_id(tool, "flowtrack")
                 for ev, cb in _CALLBACKS.items():
                     M.register_callback(tool, ev, cb)
                 return tool
-        warnings.warn("flowtrace: no free sys.monitoring tool id", stacklevel=4)
+        warnings.warn("flowtrack: no free sys.monitoring tool id", stacklevel=4)
         return None
 
 

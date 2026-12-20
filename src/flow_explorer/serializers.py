@@ -8,7 +8,7 @@ from django.db.models.manager import BaseManager
 from django.http import HttpRequest, HttpResponseBase
 from django.utils.functional import LazyObject, empty
 
-from flowtrace.serializer import Serializer, type_name
+from flowtrack.serializer import Serializer, type_name
 
 
 def _model(obj, ser: Serializer, depth: int, seen: set) -> dict:

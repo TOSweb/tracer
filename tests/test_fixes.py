@@ -5,8 +5,8 @@ import threading
 
 import pytest
 
-from flowtrace import TraceConfig, Tracer
-from flowtrace.tracer import line_names
+from flowtrack import TraceConfig, Tracer
+from flowtrack.tracer import line_names
 
 import sample_threads as st
 
@@ -88,4 +88,4 @@ def test_thread_that_outlives_the_recording_stops_recording():
 def test_no_recording_no_context_copy():
     th = threading.Thread(target=lambda: None)
     th.start(); th.join()
-    assert not getattr(th, "_flowtrace_ctx", False)
+    assert not getattr(th, "_flowtrack_ctx", False)

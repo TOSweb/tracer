@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from flowtrace import TraceConfig, Tracer, trace
-from flowtrace.source import highlight
+from flowtrack import TraceConfig, Tracer, trace
+from flowtrack.source import highlight
 
 import sample_code as sc
 
@@ -134,7 +134,7 @@ def test_trace_context_manager_saves(tmp_path):
     db = tmp_path / "t.sqlite3"
     with trace("ctx", db=str(db), include=[HERE], backend=BACKEND) as t:
         sc.pipeline(2)
-    from flowtrace import get_store
+    from flowtrack import get_store
 
     stored = get_store(str(db)).get(t.id)
     assert stored["label"] == "ctx"

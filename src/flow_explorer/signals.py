@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from django.db.models.signals import post_delete, post_save
 
-from flowtrace.tracer import current
+from flowtrack.tracer import current
 
 
 def _event(kind, sender, instance, **extra):

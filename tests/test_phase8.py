@@ -10,7 +10,7 @@ from django.core.management import call_command
 from django.test import AsyncClient
 
 from flow_explorer import conf
-from flowtrace.storage import TraceStore
+from flowtrack.storage import TraceStore
 
 monitoring_only = pytest.mark.skipif(sys.version_info < (3, 12), reason="async needs sys.monitoring")
 
@@ -27,7 +27,7 @@ def seeded(transactional_db):
 
 
 def detail(store, eid):
-    from flowtrace import api
+    from flowtrack import api
 
     return api.execution_detail(store, eid)
 

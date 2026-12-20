@@ -42,7 +42,7 @@ def _system_dirs() -> list[str]:
     for p in sys.path:
         if p and ("site-packages" in p or "dist-packages" in p):
             dirs.add(os.path.realpath(p))
-    for name in ("flowtrace", "flow_explorer"):
+    for name in ("flowtrack", "flow_explorer"):
         d = _package_dir(name)
         if d:
             dirs.add(d)

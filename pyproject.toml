@@ -51,13 +51,13 @@ celery = ["celery>=5.3"]
 dev = ["Django>=4.2", "pytest", "pytest-django", "celery>=5.3", "uvicorn", "httpx", "build", "twine"]
 
 [project.scripts]
-flowtrace = "flowtrace.__main__:main"
+flowtrack = "flowtrack.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-flowtrace = ["ui/*"]
+flowtrack = ["ui/*"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "demo.settings"

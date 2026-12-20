@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from flowtrace import TraceConfig, Tracer
+from flowtrack import TraceConfig, Tracer
 
 import sample_async as sa
 
@@ -97,6 +97,6 @@ def test_profilers_can_still_run_alongside():
 
     asyncio.run(traced(sa.handler, ["a"]))  # claims a sys.monitoring tool id
     prof = cProfile.Profile()
-    prof.enable()  # needs PROFILER_ID: must not be taken by flowtrace
+    prof.enable()  # needs PROFILER_ID: must not be taken by flowtrack
     sa.consume(3)
     prof.disable()

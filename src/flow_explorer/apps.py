@@ -21,7 +21,7 @@ class FlowExplorerConfig(AppConfig):
             import celery  # noqa: F401
         except ImportError:
             return
-        from flowtrace.integrations import celery as flow_celery
+        from flowtrack.integrations import celery as flow_celery
 
         flow_celery.install(config=conf.trace_config, db=lambda: conf.get()["STORAGE_PATH"],
                             enabled=conf.tasks_enabled)

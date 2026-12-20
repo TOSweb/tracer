@@ -177,30 +177,30 @@ Every recorded response carries an `X-Flow-Explorer-Id` header. Open
 
 ## Without Django
 
-The tracing engine (`flowtrace`) has no framework dependency.
+The tracing engine (`flowtrack`) has no framework dependency.
 
 ```python
-import flowtrace
+import flowtrack
 
-with flowtrace.trace("nightly payroll", track_variable_changes=True):
+with flowtrack.trace("nightly payroll", track_variable_changes=True):
     run_payroll()
 
-@flowtrace.traced
+@flowtrack.traced
 def main(): ...
 ```
 
 ```bash
-flowtrace run my_script.py --track-vars     # record a script
-flowtrace serve                              # explorer at http://127.0.0.1:8765
+flowtrack run my_script.py --track-vars     # record a script
+flowtrack serve                              # explorer at http://127.0.0.1:8765
 ```
 
 Celery without Django:
 
 ```python
-from flowtrace import TraceConfig
-from flowtrace.integrations import celery as flow_celery
+from flowtrack import TraceConfig
+from flowtrack.integrations import celery as flow_celery
 
-flow_celery.install(config=TraceConfig(include=["/srv/app"]), db="/srv/app/.flowtrace/traces.sqlite3")
+flow_celery.install(config=TraceConfig(include=["/srv/app"]), db="/srv/app/.flowtrack/traces.sqlite3")
 ```
 
 In a Django project this happens automatically. The worker writes to the same trace database
@@ -209,7 +209,7 @@ as the web process, so both must be able to reach `STORAGE_PATH`.
 ## Architecture
 
 ```
-src/flowtrace/          framework independent
+src/flowtrack/          framework independent
   tracer.py             recording model + two backends: sys.monitoring (3.12+, ContextVar
                         dispatch: threads and asyncio tasks) and sys.settrace (fallback)
   integrations/celery.py  task runs as executions, linked to their publisher
@@ -284,7 +284,7 @@ Three things keep it cheap:
 
 You can also leave `TRACK_VARIABLE_CHANGES` off and switch it on **per function from the UI**:
 open a function's code and press **Record step by step (history)**. The choice is saved in the
-recordings database and applies from the next run (requests, Celery tasks and `flowtrace run`).
+recordings database and applies from the next run (requests, Celery tasks and `flowtrack run`).
 
 ### Threads
 

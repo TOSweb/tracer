@@ -1,6 +1,6 @@
 """Standalone explorer server (stdlib only), for traces recorded outside Django.
 
-    python -m flowtrace serve --db .flowtrace/traces.sqlite3
+    python -m flowtrack serve --db .flowtrack/traces.sqlite3
 """
 
 from __future__ import annotations
