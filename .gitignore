@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.egg-info/
+.flow_explorer/
+.flowtrace/
+example/db.sqlite3
+.broker/
+.pytest_cache/
+example/control/

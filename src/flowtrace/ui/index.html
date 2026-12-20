@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Explorer</title>
+<link rel="stylesheet" href="static/app.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("fe.theme") || "light";</script>
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8.2l4.2 7.6M17.5 8.2l-4.2 7.6"/></svg></span>
+    <span class="brand-text">Flow Explorer</span>
+  </div>
+  <div id="exec-title" class="exec-title"></div>
+  <div class="spacer"></div>
+  <label class="check" title="Show new recordings automatically"><input type="checkbox" id="live" checked> Live</label>
+  <button id="clear-btn" class="btn ghost" type="button">Clear history</button>
+  <button id="theme-btn" class="btn ghost theme" type="button" title="Light / dark look" aria-label="Switch light or dark look"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+
+<div id="app">
+  <aside id="sidebar" aria-label="Recordings">
+    <div class="side-head">
+      <input id="filter" type="search" placeholder="Search recordings…" autocomplete="off">
+      <div class="side-row">
+        <select id="kind-filter" aria-label="Execution kind">
+          <option value="">Everything</option>
+          <option value="request">Requests (HTTP)</option>
+          <option value="task">Tasks (Celery)</option>
+          <option value="command">Commands (manage.py)</option>
+          <option value="script">Scripts</option>
+        </select>
+        <label class="check"><input type="checkbox" id="errors-only"> Only errors</label>
+      </div>
+    </div>
+    <ul id="exec-list"></ul>
+  </aside>
+
+  <main id="main">
+    <section id="graph-wrap" aria-label="Execution graph">
+      <div id="graph-toolbar">
+        <div class="group" role="group" aria-label="Zoom">
+          <button class="btn icon" data-act="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+          <span id="zoom-label">100%</span>
+          <button class="btn icon" data-act="zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          <button class="btn" data-act="fit" type="button" title="Fit everything on screen (F)">Fit</button>
+        </div>
+        <div class="group" role="group" aria-label="Code">
+          <button class="btn" data-act="code-all" type="button" title="Show the code inside every function box">Show all code</button>
+          <button class="btn" data-act="code-none" type="button" title="Hide all code">Hide code</button>
+        </div>
+        <label class="check" title="Dashed lines show data that one function returned and another received"><input type="checkbox" id="show-flows" checked> Data paths (data flow)</label>
+        <div class="spacer"></div>
+        <div class="help" tabindex="0" aria-label="Help">
+          <span class="help-btn">?</span>
+          <div class="help-pop" role="tooltip">
+            <div class="help-title">Reading the chart</div>
+            <div class="help-row"><i class="lg call"></i> one function called another (call)</div>
+            <div class="help-row"><i class="lg flow"></i> data passed between functions (data flow)</div>
+            <div class="help-row"><i class="lg run"></i> this line ran</div>
+            <div class="help-row"><i class="lg err"></i> an error happened here (exception)</div>
+            <div class="help-title">Keys</div>
+            <div class="help-row"><kbd>C</kbd> show / hide code</div>
+            <div class="help-row"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move between functions</div>
+            <div class="help-row"><kbd>[</kbd><kbd>]</kbd> previous / next repeated call</div>
+            <div class="help-row"><kbd>F</kbd> fit to screen · <kbd>Ctrl</kbd> + scroll to zoom</div>
+          </div>
+        </div>
+      </div>
+      <div id="graph" tabindex="0">
+        <div id="world">
+          <svg id="edges" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--flow)"/></marker>
+            </defs>
+            <g id="edge-calls"></g>
+            <g id="edge-flows"></g>
+          </svg>
+          <div id="cards"></div>
+        </div>
+        <div id="empty" class="empty">
+          <h2>Nothing selected yet</h2>
+          <p>Open a page of your Django app. Its recording appears on the left.</p>
+        </div>
+      </div>
+    </section>
+    <div id="splitter" role="separator" aria-orientation="horizontal" title="Drag to resize"></div>
+    <section id="bottom">
+      <nav id="tabs" role="tablist">
+        <button data-tab="inspector" role="tab" type="button">Details</button>
+        <button data-tab="data" role="tab" type="button">Values</button>
+        <button data-tab="sql" role="tab" type="button">Database (SQL)</button>
+        <button data-tab="timeline" role="tab" type="button">Timeline</button>
+        <button data-tab="events" role="tab" type="button">Events</button>
+        <button data-tab="request" role="tab" type="button">Request</button>
+      </nav>
+      <div id="tab-body"></div>
+    </section>
+  </main>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>

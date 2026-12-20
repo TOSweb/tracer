@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-flow-explorer"
+version = "0.1.0"
+description = "Visual execution and data-flow inspection for Django and plain Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+django = ["Django>=4.2"]
+dev = ["Django>=4.2", "pytest", "pytest-django"]
+
+[project.scripts]
+flowtrace = "flowtrace.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+flowtrace = ["ui/*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "demo.settings"
+pythonpath = ["example", "src"]
+testpaths = ["tests"]
+django_debug_mode = true
